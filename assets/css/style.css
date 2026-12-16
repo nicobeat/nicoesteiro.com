@@ -1157,6 +1157,23 @@ body::after {
   .hero h1 { font-size: clamp(46px, 4vw, 78px); }
 }
 
+/* Escritorio v3: foto a todo el ancho arriba (se hace más panorámica cuanto más ancha es la pantalla),
+   recortando el aire de arriba; nombre y botones debajo */
+@media (min-width: 700px) {
+  .hero__frame .hero__photo img { object-position: 50% 68%; }
+}
+@media (min-width: 1000px) {
+  .hero { flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(20px, 2.6vw, 34px); padding-top: calc(var(--nav-h) + 16px); }
+  .hero__frame { flex: none; width: 100%; max-width: none; height: auto; aspect-ratio: 16 / 9; max-height: max(300px, calc(100svh - var(--nav-h) - 300px)); }
+  .hero__content { flex: none; grid-template-columns: auto minmax(320px, 440px); grid-template-areas: "kick kick" "name side"; justify-content: space-between; align-items: end; gap: 10px 48px; }
+  .hero__kicker { grid-area: kick; }
+  .hero h1 { grid-area: name; font-size: clamp(64px, 7.2vw, 132px); line-height: .9; }
+  .hero h1 span { display: inline-block; }
+  .hero h1 span + span { margin-left: .22em; }
+  .hero__side { grid-area: side; }
+  .hero__tag { font-size: clamp(17px, 1.4vw, 22px); }
+}
+
 /* Fotogramas y clips en las tarjetas de créditos */
 .card__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .card__stamp {
