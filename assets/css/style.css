@@ -1248,3 +1248,8 @@ body::after {
   .kit__photo { aspect-ratio: 4 / 3; }
   .kit__txt { padding: 4px 20px 22px; }
 }
+
+/* Tarjeta a todo el ancho (IMDb al final de Ficción) */
+.card--full { grid-column: 1 / -1; }
+.card--full .card__frame { aspect-ratio: 4.5 / 1; }
+@media (max-width: 699px) { .card--full .card__frame { aspect-ratio: 2.39 / 1; } }
