@@ -140,3 +140,10 @@ const HERO_VIMEO_ID = "";  // Bucle corto y sin sonido para el fondo de la porta
   mo.observe(document.body, { childList: true });
   setTimeout(() => mo.disconnect(), 15000);
 })();
+
+/* Recordar el idioma elegido con el selector (la raíz lo usa para no redirigir) */
+document.querySelectorAll('a[hreflang]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    try { localStorage.setItem('lang', a.getAttribute('hreflang')); } catch (e) {}
+  });
+});

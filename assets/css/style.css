@@ -405,6 +405,8 @@ body::after {
 .section { padding: clamp(84px, 12vw, 170px) var(--pad); }
 .wrap { max-width: 1280px; margin: 0 auto; }
 .section--alt { background: var(--bg2); }
+/* Dos secciones seguidas con el mismo fondo: no sumar los dos márgenes (quedaba un hueco negro) */
+.section:not(.section--alt) + .section:not(.section--alt) { padding-top: 0; }
 
 .shead { display: flex; align-items: flex-end; gap: clamp(14px, 2vw, 24px); margin-bottom: clamp(36px, 5vw, 64px); }
 .shead__meta {
@@ -1208,4 +1210,41 @@ body::after {
 @media (max-width: 899px) {
   .has-nlbadge .dock { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
   .has-nlbadge body { padding-bottom: 110px; }
+}
+
+/* ===== Ronda 2: IMDb con fondo, directo plegado, equipo resumido ===== */
+.card__img--imdb .card__media { filter: grayscale(1) brightness(.38) contrast(1.1); }
+.card:hover .card__img--imdb .card__media { filter: grayscale(.6) brightness(.5); }
+
+.live-sum { font-size: clamp(15px, 1.6vw, 18px); line-height: 1.55; color: var(--mute); max-width: 62ch; margin: 0 0 18px; }
+.more { border-top: 1px solid var(--line); }
+.more summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
+  padding: 18px 0; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before {
+  content: "+"; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--rec); color: var(--rec);
+  font-size: 16px; line-height: 1; transition: transform .4s var(--ease);
+}
+.more[open] summary::before { transform: rotate(45deg); }
+.more summary:hover span { color: var(--rec); }
+.more__h { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-weight: 500; margin: 14px 0 10px; }
+.more .tags { margin-bottom: 8px; }
+
+.kit { display: grid; gap: 14px; }
+.kit__item { display: grid; grid-template-columns: 38% 1fr; gap: 18px; align-items: center; border: 1px solid var(--line); background: rgba(255,255,255,.015); }
+.kit__photo { aspect-ratio: 4 / 5; overflow: hidden; background: #000; }
+.kit__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.kit__item:hover .kit__photo img { transform: scale(1.04); }
+.kit__txt { padding: 14px 14px 14px 0; }
+.kit__txt h3 { font-size: clamp(22px, 2.6vw, 32px); font-weight: 800; font-stretch: 112%; line-height: 1; margin-bottom: 12px; }
+.kit__txt ul { list-style: none; display: grid; gap: 7px; }
+.kit__txt li { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--mute); padding-left: 16px; position: relative; }
+.kit__txt li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 1px; background: var(--rec); }
+@media (min-width: 800px) {
+  .kit { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .kit__item { grid-template-columns: 1fr; align-items: start; }
+  .kit__photo { aspect-ratio: 4 / 3; }
+  .kit__txt { padding: 4px 20px 22px; }
 }
