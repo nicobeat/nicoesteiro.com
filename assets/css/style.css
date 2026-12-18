@@ -1023,6 +1023,7 @@ body::after {
 }
 .strip:focus-visible { outline-offset: -3px; }
 .strip.is-drag { scroll-snap-type: none; cursor: grabbing; }
+.strip.is-auto { scroll-snap-type: none; } /* el avance automático va suave, sin encajar foto a foto */
 .strip.is-drag * { pointer-events: none; }
 .strip__item {
   position: relative;

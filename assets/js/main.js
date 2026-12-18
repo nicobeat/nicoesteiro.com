@@ -100,6 +100,38 @@ const HERO_VIMEO_ID = "";  // Bucle corto y sin sonido para el fondo de la porta
       });
       addEventListener("pointerup", () => { down = false; strip.classList.remove("is-drag"); });
     }
+    /* Avance automático: se desliza solo mientras se ve; se para al tocarlo y sigue a los 3 s */
+    if (!reduce && "IntersectionObserver" in window) {
+      const SPEED = 38;            // píxeles por segundo
+      const RESUME = 3000;         // espera tras tocar o pasar el ratón
+      let visible = false, hover = false, holdUntil = 0, pos = strip.scrollLeft, last = 0, endWait = 0;
+      const hold = (ms = RESUME) => { holdUntil = performance.now() + ms; };
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.35 }).observe(strip);
+      strip.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+      strip.addEventListener("pointerleave", () => { hover = false; hold(1200); });
+      ["pointerdown", "touchstart", "wheel", "keydown"].forEach((t) => strip.addEventListener(t, () => hold(), { passive: true }));
+      section.querySelectorAll("[data-strip]").forEach((b) => b.addEventListener("click", () => hold(5000)));
+      const step = (t) => {
+        const dt = last ? Math.min(t - last, 64) : 0;
+        last = t;
+        const max = strip.scrollWidth - strip.clientWidth;
+        const running = visible && !hover && !document.hidden && t > holdUntil && !strip.matches(":focus-visible") && max > 0;
+        strip.classList.toggle("is-auto", running);
+        if (!running) {
+          pos = strip.scrollLeft;
+        } else if (strip.scrollLeft >= max - 1) {
+          if (!endWait) endWait = t + 2500;          // pausa al final y vuelve al principio
+          if (t > endWait) { endWait = 0; strip.scrollTo({ left: 0, behavior: "smooth" }); hold(1500); }
+        } else {
+          if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft; // lo movió la persona
+          pos = Math.min(pos + (SPEED * dt) / 1000, max);
+          strip.scrollLeft = pos;
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
     const vids = strip.querySelectorAll("video");
     if (!reduce && "IntersectionObserver" in window) {
       const vo = new IntersectionObserver((entries) => entries.forEach((e) => {
