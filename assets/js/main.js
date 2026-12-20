@@ -107,7 +107,9 @@ const HERO_VIMEO_ID = "";  // Bucle corto y sin sonido para el fondo de la porta
       let visible = false, hover = false, holdUntil = 0, pos = strip.scrollLeft, last = 0, endWait = 0;
       const hold = (ms = RESUME) => { holdUntil = performance.now() + ms; };
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.35 }).observe(strip);
-      ["pointerdown", "touchstart", "wheel", "keydown"].forEach((t) => strip.addEventListener(t, () => hold(), { passive: true }));
+      // Solo se para si la persona mueve la galería (arrastrar, deslizar, rueda horizontal, teclado);
+      // pasar el ratón o hacer scroll vertical de la página por encima no la para
+      strip.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") hold(); });
       section.querySelectorAll("[data-strip]").forEach((b) => b.addEventListener("click", () => hold(5000)));
       const step = (t) => {
         const dt = last ? Math.min(t - last, 64) : 0;
@@ -121,7 +123,7 @@ const HERO_VIMEO_ID = "";  // Bucle corto y sin sonido para el fondo de la porta
           if (!endWait) endWait = t + 2500;          // pausa al final y vuelve al principio
           if (t > endWait) { endWait = 0; strip.scrollTo({ left: 0, behavior: "smooth" }); hold(1500); }
         } else {
-          if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft; // lo movió la persona
+          if (Math.abs(strip.scrollLeft - pos) > 2) { pos = strip.scrollLeft; hold(); requestAnimationFrame(step); return; } // lo movió la persona
           pos = Math.min(pos + (SPEED * dt) / 1000, max);
           strip.scrollLeft = pos;
         }
