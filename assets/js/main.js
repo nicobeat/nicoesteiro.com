@@ -179,3 +179,22 @@ document.querySelectorAll('a[hreflang]').forEach(function (a) {
     try { localStorage.setItem('lang', a.getAttribute('hreflang')); } catch (e) {}
   });
 });
+
+// Mini-reel de portada: se carga después de pintar la página, con la foto debajo mientras tanto
+(() => {
+  const v = document.querySelector(".hero__reel");
+  if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const hero = v.closest(".hero");
+  const start = () => {
+    v.src = v.dataset.src;
+    v.addEventListener("playing", () => hero.classList.add("has-reel"), { once: true });
+    const p = v.play(); p && p.catch(() => {});
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { const q = v.play(); q && q.catch(() => {}); } else v.pause();
+      })).observe(v);
+    }
+  };
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300));
+  document.readyState === "complete" ? later() : addEventListener("load", later, { once: true });
+})();
