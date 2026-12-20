@@ -186,7 +186,7 @@ document.querySelectorAll('a[hreflang]').forEach(function (a) {
   if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const hero = v.closest(".hero");
   const start = () => {
-    v.src = v.dataset.src;
+    v.src = (v.dataset.srcWide && matchMedia("(min-width: 1000px)").matches) ? v.dataset.srcWide : v.dataset.src;
     v.addEventListener("playing", () => hero.classList.add("has-reel"), { once: true });
     const p = v.play(); p && p.catch(() => {});
     if ("IntersectionObserver" in window) {
