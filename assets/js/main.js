@@ -102,13 +102,11 @@ const HERO_VIMEO_ID = "";  // Bucle corto y sin sonido para el fondo de la porta
     }
     /* Avance automático: se desliza solo mientras se ve; se para al tocarlo y sigue a los 3 s */
     if (!reduce && "IntersectionObserver" in window) {
-      const SPEED = 38;            // píxeles por segundo
-      const RESUME = 3000;         // espera tras tocar o pasar el ratón
+      const SPEED = 60;            // píxeles por segundo
+      const RESUME = 3000;         // espera tras arrastrar, tocar o usar la rueda
       let visible = false, hover = false, holdUntil = 0, pos = strip.scrollLeft, last = 0, endWait = 0;
       const hold = (ms = RESUME) => { holdUntil = performance.now() + ms; };
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.35 }).observe(strip);
-      strip.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
-      strip.addEventListener("pointerleave", () => { hover = false; hold(1200); });
       ["pointerdown", "touchstart", "wheel", "keydown"].forEach((t) => strip.addEventListener(t, () => hold(), { passive: true }));
       section.querySelectorAll("[data-strip]").forEach((b) => b.addEventListener("click", () => hold(5000)));
       const step = (t) => {
